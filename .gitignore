@@ -1,0 +1,9 @@
+node_modules/
+android/build/
+android/.gradle/
+*.log
+.DS_Store
+harness/build/
+harness/.gradle/
+harness/local.properties
+harness/.kotlin/

@@ -1,0 +1,26 @@
+// A tiny stand-in for Buen Rollo, to try the reader on an emulator: see docs/integrar.md.
+plugins { id 'com.android.application' version '9.2.1' }
+
+// The library's own Kotlin, all but the Expo module, which needs React Native.
+def library = layout.buildDirectory.dir('library').get().asFile
+delete library
+copy {
+  from('../android/src/main/java') { exclude '**/SharedCompraContractModule.kt' }
+  into library
+}
+
+android {
+  namespace 'expo.modules.sharedcompracontract'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'com.albertocb.buenrollo'
+    minSdk 26
+    targetSdk 36
+    versionCode 1
+    versionName 'harness'
+  }
+  sourceSets { main { kotlin.directories.add(library.path) } }
+  if (project.hasProperty('keystore')) {
+    signingConfigs { debug { storeFile file(project.property('keystore')) } }
+  }
+}
